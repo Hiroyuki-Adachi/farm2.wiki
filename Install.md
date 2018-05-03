@@ -6,12 +6,24 @@
 4. git をインストールする。
 5. アプリを取り込む
 
-`$ git clone git://Hiroyuki-Adachi/farm2.git`
-
-`$ bundle install`
+    ```
+    $ git clone git://Hiroyuki-Adachi/farm2.git
+    $ bundle install
+    ```
 
 6. config/database.yml を環境に合わせ書き換え、テストを実行してみる。
 
-`$ bundle exec rake db:create`
+    ```
+    $ bundle exec rake db:create
+    $ bundle exec rake test
+    ```
 
-`$ bundle exec rake test`
+7. テストが通ったら development モードで実際に動作させてみる。seedによる初期データでは、ID:system/PW:systemが初期アカウントとなっている。
+
+    ```
+    $ bundle exec rake db:migrate RAILS_ENV=development
+    $ bundle exec rake db:seed
+    $ bundle exec rails s -b 0.0.0.0
+    ```
+
+8. (作業者などの)初期データを投入。
